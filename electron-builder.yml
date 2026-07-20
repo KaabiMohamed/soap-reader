@@ -44,3 +44,5 @@ linux:
 appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false
+# Publishing is handled by the GitHub Actions release workflow
+# (softprops/action-gh-release), not by electron-builder itself.
