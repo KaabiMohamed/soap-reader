@@ -1,0 +1,66 @@
+name: Release
+
+# Build and publish a macOS DMG whenever a version tag is pushed, e.g.:
+#   git tag v1.0.0 && git push origin v1.0.0
+# Can also be triggered manually from the Actions tab for testing.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to create the Release and upload assets
+
+jobs:
+  build-macos:
+    runs-on: macos-14 # Apple Silicon runner → matches our arm64 build
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      # Sync package.json version to the tag (e.g. v1.2.3 → 1.2.3) so the
+      # built artifact is named to match the release. No-op on manual runs.
+      - name: Sync version to tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: npm version --no-git-tag-version --allow-same-version "${GITHUB_REF_NAME#v}"
+
+      - name: Build macOS DMG
+        run: npm run build:mac
+        env:
+          # Unsigned build: don't let electron-builder hunt for a certificate.
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload artifacts to workflow run
+        uses: actions/upload-artifact@v4
+        with:
+          name: soap-viewer-macos
+          path: |
+            dist/*.dmg
+            dist/*.zip
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: false
+          generate_release_notes: true
+          files: |
+            dist/*.dmg
+            dist/*.zip
