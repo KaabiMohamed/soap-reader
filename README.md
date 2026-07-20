@@ -25,6 +25,28 @@ And for every operation it:
   WS-Security UsernameToken, extra headers, self-signed TLS toggle) and view
   the timed, pretty-printed response with fault detection
 
+## Download & install (macOS)
+
+Grab the latest **`soap-viewer-<version>.dmg`** (Apple Silicon / arm64) from the
+[Releases page](https://github.com/KaabiMohamed/soap-reader/releases), open it,
+and drag the app to `/Applications` (or `~/Applications` if you're not an admin).
+
+> **"soap-viewer is damaged and can't be opened"?**
+> The app is not notarized by Apple, so macOS quarantines it after download and
+> shows this (misleading) message — the app is fine. Clear the quarantine flag
+> once, then open it normally:
+>
+> ```bash
+> xattr -dr com.apple.quarantine /Applications/soap-viewer.app
+> ```
+>
+> Adjust the path if you put it elsewhere (e.g. `~/Downloads/soap-viewer.app`).
+> No `sudo` needed as long as the app is in a folder you own. A permanent,
+> warning-free fix requires signing + notarization with an Apple Developer ID.
+
+Prefer to avoid this entirely? Run it from source (nothing gets quarantined) —
+see **Development** below.
+
 ## Development
 
 ```bash
@@ -46,8 +68,11 @@ SOAP_VIEWER_OPEN=/path/to/project npm run dev
 npm run build:mac    # → dist/soap-viewer-<version>.dmg (arm64, unsigned)
 ```
 
-The build is unsigned: on first launch, right-click the app → Open. Signing /
-notarization requires an Apple Developer ID (see `electron-builder.yml`).
+The build is unsigned (ad-hoc). A locally built app runs directly; a
+*downloaded* one is quarantined by macOS — see the quarantine note under
+[Download & install](#download--install-macos). Silent, warning-free installs
+require signing + notarization with an Apple Developer ID (see
+`electron-builder.yml`).
 
 ## Architecture
 
