@@ -5,10 +5,15 @@
   "main": "./out/main/index.js",
   "author": "example.com",
   "homepage": "https://electron-vite.org",
+  "bin": {
+    "soap-viewer": "./dist-web/soap-viewer.mjs"
+  },
   "scripts": {
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "build:web": "vite build --config vite.web.config.ts && node scripts/build-server.mjs",
+    "portable": "node dist-web/soap-viewer.mjs",
     "lint": "eslint --cache .",
     "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
     "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
@@ -42,6 +47,7 @@
     "electron": "^39.2.6",
     "electron-builder": "^26.0.12",
     "electron-vite": "^5.0.0",
+    "esbuild": "^0.25.12",
     "eslint": "^9.39.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",

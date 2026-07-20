@@ -46,13 +46,26 @@ jobs:
           # Unsigned build: don't let electron-builder hunt for a certificate.
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
+      - name: Build portable web bundle
+        run: npm run build:web
+
+      # Portable, cross-platform bundle: runs on any OS with Node, no install,
+      # no Gatekeeper. `node soap-viewer-portable/soap-viewer.mjs <project-dir>`.
+      - name: Package portable bundle
+        run: |
+          mkdir -p pkg/soap-viewer-portable
+          cp -R dist-web/. pkg/soap-viewer-portable/
+          cp README.md pkg/soap-viewer-portable/
+          tar -czf dist/soap-viewer-portable.tar.gz -C pkg soap-viewer-portable
+
       - name: Upload artifacts to workflow run
         uses: actions/upload-artifact@v4
         with:
-          name: soap-viewer-macos
+          name: soap-viewer-builds
           path: |
             dist/*.dmg
             dist/*.zip
+            dist/*.tar.gz
           if-no-files-found: error
 
       - name: Publish GitHub Release
@@ -64,3 +77,4 @@ jobs:
           files: |
             dist/*.dmg
             dist/*.zip
+            dist/*.tar.gz

@@ -47,6 +47,33 @@ and drag the app to `/Applications` (or `~/Applications` if you're not an admin)
 Prefer to avoid this entirely? Run it from source (nothing gets quarantined) —
 see **Development** below.
 
+## Portable mode (no install, any OS)
+
+There's a fully portable build that skips native apps entirely: a small local
+server that scans a folder and serves the **same UI in your browser**. It runs
+anywhere Node is installed (macOS, Linux, Windows) — no DMG, no Gatekeeper, no
+admin.
+
+Grab **`soap-viewer-portable.tar.gz`** from the
+[Releases page](https://github.com/KaabiMohamed/soap-reader/releases), then:
+
+```bash
+tar -xzf soap-viewer-portable.tar.gz
+node soap-viewer-portable/soap-viewer.mjs /path/to/project
+```
+
+It prints a `http://127.0.0.1:…` URL and opens it in your browser. Options:
+
+```
+soap-viewer [project-dir] [options]
+  -p, --port <n>   Port to listen on (default: random free port)
+      --host <h>   Host to bind (default: 127.0.0.1)
+      --no-open    Don't open the browser automatically
+```
+
+You can also build it yourself from a clone with `npm run build:web`, then
+`npm run portable -- /path/to/project`.
+
 ## Development
 
 ```bash
