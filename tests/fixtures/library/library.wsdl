@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="Library"
+    targetNamespace="http://example.com/library"
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:types="http://example.com/library/types"
+    xmlns:tns="http://example.com/library">
+
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://example.com/library"
+        elementFormDefault="qualified"
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://example.com/library/types" schemaLocation="book.xsd"/>
+    </xsd:schema>
+  </wsdl:types>
+
+  <wsdl:message name="SearchBooksRequest">
+    <wsdl:part name="parameters" element="types:SearchBooks"/>
+  </wsdl:message>
+  <wsdl:message name="SearchBooksResponse">
+    <wsdl:part name="parameters" element="types:SearchBooksResponse"/>
+  </wsdl:message>
+
+  <wsdl:portType name="LibraryPortType">
+    <wsdl:operation name="SearchBooks">
+      <wsdl:input message="tns:SearchBooksRequest"/>
+      <wsdl:output message="tns:SearchBooksResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <wsdl:binding name="LibrarySoapBinding" type="tns:LibraryPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="SearchBooks">
+      <soap:operation soapAction="http://example.com/library/SearchBooks"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <wsdl:service name="LibraryService">
+    <wsdl:port name="LibraryPort" binding="tns:LibrarySoapBinding">
+      <soap:address location="http://localhost:9090/library"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema targetNamespace="http://example.com/library/types"
+    elementFormDefault="qualified"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://example.com/library/types">
+
+  <xsd:include schemaLocation="common.xsd"/>
+  <!-- Deliberately broken include: target does not exist (problem-reporting fixture) -->
+  <xsd:include schemaLocation="missing-legacy.xsd"/>
+
+  <xsd:simpleType name="Genre">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="FICTION"/>
+      <xsd:enumeration value="NON_FICTION"/>
+      <xsd:enumeration value="POETRY"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="Author">
+    <xsd:complexContent>
+      <xsd:extension base="tns:Person">
+        <xsd:sequence>
+          <xsd:element name="penName" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+
+  <xsd:complexType name="Book">
+    <xsd:sequence>
+      <xsd:element name="isbn" type="tns:Isbn"/>
+      <xsd:element name="title" type="xsd:string"/>
+      <xsd:element name="genre" type="tns:Genre"/>
+      <xsd:element name="author" type="tns:Author" maxOccurs="unbounded"/>
+      <xsd:element name="publishedOn" type="xsd:dateTime" minOccurs="0"/>
+      <xsd:choice>
+        <xsd:element name="paperback" type="xsd:boolean"/>
+        <xsd:element name="ebookFormat" type="xsd:string"/>
+      </xsd:choice>
+    </xsd:sequence>
+    <xsd:attribute name="inStock" type="xsd:boolean" use="required"/>
+    <xsd:attribute name="shelf" type="xsd:string"/>
+  </xsd:complexType>
+
+  <xsd:element name="SearchBooks">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="query" type="xsd:string"/>
+        <xsd:element name="genre" type="tns:Genre" minOccurs="0"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:element name="SearchBooksResponse">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="book" type="tns:Book" minOccurs="0" maxOccurs="unbounded"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>

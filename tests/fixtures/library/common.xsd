@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema targetNamespace="http://example.com/library/types"
+    elementFormDefault="qualified"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <xsd:simpleType name="Isbn">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="[0-9]{3}-[0-9]{10}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="Person">
+    <xsd:sequence>
+      <xsd:element name="firstName" type="xsd:string"/>
+      <xsd:element name="lastName" type="xsd:string"/>
+      <xsd:element name="birthDate" type="xsd:date" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>
